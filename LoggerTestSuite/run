@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+build="${BUILD_DIR:-build-linux}"
+config="${LOGGER_CONFIG:-Release}"
+use_new=OFF
+case "${1:-}" in
+    logger.cpp) shift ;;
+    logger-new.cpp) use_new=ON; shift ;;
+esac
+case "${1:-all}" in
+    all) target=run_logger_tests ;;
+    regression|defects|sanitizers) target="run_logger_$1" ;;
+    clean)
+        [[ -f "$build/CMakeCache.txt" ]] || exit 0
+        exec cmake --build "$build" --target clean_all_binaries ;;
+    -h|--help) echo 'Usage: bash run [logger.cpp|logger-new.cpp] [all|regression|defects|sanitizers|clean] [CMake options]'; exit 0 ;;
+    -*) target=run_logger_tests ;;
+    *) echo "Unknown suite: $1" >&2; exit 2 ;;
+esac
+if [[ $# -gt 0 && $1 != -* ]]; then shift; fi
+cmake -S . -B "$build" -DCMAKE_BUILD_TYPE="$config" -DLOGGER_USE_NEW="$use_new" "$@"
+exec cmake --build "$build" --config "$config" --target "$target" --parallel "${JOBS:-2}"

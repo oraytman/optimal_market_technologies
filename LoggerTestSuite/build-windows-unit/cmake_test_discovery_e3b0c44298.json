@@ -1,0 +1,132 @@
+{
+  "tests": 24,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "LoggerTest",
+      "tests": 24,
+      "testsuite": [
+        {
+          "name": "InitialState",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 74
+        },
+        {
+          "name": "CreatesFile",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 79
+        },
+        {
+          "name": "AllSeverityLabelsAndOrdering",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 83
+        },
+        {
+          "name": "TimestampHasSixDigitMicroseconds",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 103
+        },
+        {
+          "name": "EmptyMessageAndComponent",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 109
+        },
+        {
+          "name": "LongMessageIsNotTruncated",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 113
+        },
+        {
+          "name": "OpensInAppendMode",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 118
+        },
+        {
+          "name": "DebugFlushesImmediately",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 125
+        },
+        {
+          "name": "InfoFlushesImmediately",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 130
+        },
+        {
+          "name": "WarnAndErrorPersistAfterDestruction",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 135
+        },
+        {
+          "name": "LatestErrorWins",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 142
+        },
+        {
+          "name": "LastErrorSurvivesCallerBufferReuse",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 149
+        },
+        {
+          "name": "LastErrorSurvivesCallerMutation",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 157
+        },
+        {
+          "name": "CountsEveryMessageWithinWindow",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 164
+        },
+        {
+          "name": "RemovesSingleExpiredMessage",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 169
+        },
+        {
+          "name": "RemovesAllExpiredMessagesAfterBurst",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 176
+        },
+        {
+          "name": "RetainsUnexpiredMessagesAcrossSecondBoundary",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 183
+        },
+        {
+          "name": "CountExpiresDuringIdlePeriod",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 191
+        },
+        {
+          "name": "TimestampUsesMockClock",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 197
+        },
+        {
+          "name": "ExactOneSecondBoundary",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 204
+        },
+        {
+          "name": "InvalidLevelRejected",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 212
+        },
+        {
+          "name": "OpenFailureIsReported",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 222
+        },
+        {
+          "name": "RollingCountIgnoresWallClockAdjustment",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 226
+        },
+        {
+          "name": "LastErrorSnapshotRemainsStable",
+          "file": "C:\\Sandbox\\optimal_market_technologies\\LoggerTestSuite\\tests\\logger_test.cpp",
+          "line": 236
+        }
+      ]
+    }
+  ]
+}

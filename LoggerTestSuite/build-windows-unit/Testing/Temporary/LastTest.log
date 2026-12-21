@@ -1,0 +1,440 @@
+Start testing: Dec 21 08:56 Central Standard Time
+----------------------------------------------------------
+1/24 Testing: LoggerTest.InitialState
+1/24 Test: LoggerTest.InitialState
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.InitialState" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.InitialState" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.InitialState
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.InitialState
+[       OK ] LoggerTest.InitialState (3 ms)
+[----------] 1 test from LoggerTest (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.InitialState" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.InitialState" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/24 Testing: LoggerTest.CreatesFile
+2/24 Test: LoggerTest.CreatesFile
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.CreatesFile" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.CreatesFile" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.CreatesFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.CreatesFile
+[       OK ] LoggerTest.CreatesFile (3 ms)
+[----------] 1 test from LoggerTest (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.CreatesFile" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.CreatesFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/24 Testing: LoggerTest.AllSeverityLabelsAndOrdering
+3/24 Test: LoggerTest.AllSeverityLabelsAndOrdering
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.AllSeverityLabelsAndOrdering" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.AllSeverityLabelsAndOrdering" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.AllSeverityLabelsAndOrdering
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.AllSeverityLabelsAndOrdering
+[       OK ] LoggerTest.AllSeverityLabelsAndOrdering (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.AllSeverityLabelsAndOrdering" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.AllSeverityLabelsAndOrdering" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/24 Testing: LoggerTest.TimestampHasSixDigitMicroseconds
+4/24 Test: LoggerTest.TimestampHasSixDigitMicroseconds
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.TimestampHasSixDigitMicroseconds" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.TimestampHasSixDigitMicroseconds" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.TimestampHasSixDigitMicroseconds
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.TimestampHasSixDigitMicroseconds
+[       OK ] LoggerTest.TimestampHasSixDigitMicroseconds (10 ms)
+[----------] 1 test from LoggerTest (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (10 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.TimestampHasSixDigitMicroseconds" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.TimestampHasSixDigitMicroseconds" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/24 Testing: LoggerTest.EmptyMessageAndComponent
+5/24 Test: LoggerTest.EmptyMessageAndComponent
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.EmptyMessageAndComponent" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.EmptyMessageAndComponent" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.EmptyMessageAndComponent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.EmptyMessageAndComponent
+[       OK ] LoggerTest.EmptyMessageAndComponent (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.EmptyMessageAndComponent" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.EmptyMessageAndComponent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/24 Testing: LoggerTest.LongMessageIsNotTruncated
+6/24 Test: LoggerTest.LongMessageIsNotTruncated
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.LongMessageIsNotTruncated" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.LongMessageIsNotTruncated" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.LongMessageIsNotTruncated
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.LongMessageIsNotTruncated
+[       OK ] LoggerTest.LongMessageIsNotTruncated (12 ms)
+[----------] 1 test from LoggerTest (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (12 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.LongMessageIsNotTruncated" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.LongMessageIsNotTruncated" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/24 Testing: LoggerTest.OpensInAppendMode
+7/24 Test: LoggerTest.OpensInAppendMode
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.OpensInAppendMode" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.OpensInAppendMode" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.OpensInAppendMode
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.OpensInAppendMode
+[       OK ] LoggerTest.OpensInAppendMode (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.OpensInAppendMode" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.OpensInAppendMode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/24 Testing: LoggerTest.DebugFlushesImmediately
+8/24 Test: LoggerTest.DebugFlushesImmediately
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.DebugFlushesImmediately" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.DebugFlushesImmediately" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.DebugFlushesImmediately
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.DebugFlushesImmediately
+[       OK ] LoggerTest.DebugFlushesImmediately (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.DebugFlushesImmediately" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.DebugFlushesImmediately" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/24 Testing: LoggerTest.InfoFlushesImmediately
+9/24 Test: LoggerTest.InfoFlushesImmediately
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.InfoFlushesImmediately" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.InfoFlushesImmediately" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.InfoFlushesImmediately
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.InfoFlushesImmediately
+[       OK ] LoggerTest.InfoFlushesImmediately (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.InfoFlushesImmediately" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.InfoFlushesImmediately" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/24 Testing: LoggerTest.WarnAndErrorPersistAfterDestruction
+10/24 Test: LoggerTest.WarnAndErrorPersistAfterDestruction
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.WarnAndErrorPersistAfterDestruction" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.WarnAndErrorPersistAfterDestruction" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.WarnAndErrorPersistAfterDestruction
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.WarnAndErrorPersistAfterDestruction
+[       OK ] LoggerTest.WarnAndErrorPersistAfterDestruction (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.WarnAndErrorPersistAfterDestruction" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.WarnAndErrorPersistAfterDestruction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/24 Testing: LoggerTest.LatestErrorWins
+11/24 Test: LoggerTest.LatestErrorWins
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.LatestErrorWins" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.LatestErrorWins" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.LatestErrorWins
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.LatestErrorWins
+[       OK ] LoggerTest.LatestErrorWins (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.LatestErrorWins" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.LatestErrorWins" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/24 Testing: LoggerTest.CountsEveryMessageWithinWindow
+14/24 Test: LoggerTest.CountsEveryMessageWithinWindow
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.CountsEveryMessageWithinWindow" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.CountsEveryMessageWithinWindow" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.CountsEveryMessageWithinWindow
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.CountsEveryMessageWithinWindow
+[       OK ] LoggerTest.CountsEveryMessageWithinWindow (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.CountsEveryMessageWithinWindow" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.CountsEveryMessageWithinWindow" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/24 Testing: LoggerTest.RemovesSingleExpiredMessage
+15/24 Test: LoggerTest.RemovesSingleExpiredMessage
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.RemovesSingleExpiredMessage" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.RemovesSingleExpiredMessage" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.RemovesSingleExpiredMessage
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.RemovesSingleExpiredMessage
+[       OK ] LoggerTest.RemovesSingleExpiredMessage (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.RemovesSingleExpiredMessage" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.RemovesSingleExpiredMessage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/24 Testing: LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary
+17/24 Test: LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary
+[       OK ] LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/24 Testing: LoggerTest.TimestampUsesMockClock
+19/24 Test: LoggerTest.TimestampUsesMockClock
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.TimestampUsesMockClock" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.TimestampUsesMockClock" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.TimestampUsesMockClock
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.TimestampUsesMockClock
+[       OK ] LoggerTest.TimestampUsesMockClock (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.TimestampUsesMockClock" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.TimestampUsesMockClock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/24 Testing: LoggerTest.LastErrorSnapshotRemainsStable
+24/24 Test: LoggerTest.LastErrorSnapshotRemainsStable
+Command: "C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/Release/logger_tests.exe" "--gtest_filter=LoggerTest.LastErrorSnapshotRemainsStable" "--gtest_also_run_disabled_tests"
+Directory: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+"LoggerTest.LastErrorSnapshotRemainsStable" start time: Dec 21 08:56 Central Standard Time
+Output:
+----------------------------------------------------------
+Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.LastErrorSnapshotRemainsStable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.LastErrorSnapshotRemainsStable
+[       OK ] LoggerTest.LastErrorSnapshotRemainsStable (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LoggerTest.LastErrorSnapshotRemainsStable" end time: Dec 21 08:56 Central Standard Time
+"LoggerTest.LastErrorSnapshotRemainsStable" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 21 08:56 Central Standard Time
+
+regression =   0.26 sec*proc
+
+unit =   0.26 sec*proc
+

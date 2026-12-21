@@ -1,0 +1,25 @@
+LoggerTest.InitialState 3 0.0045918
+LoggerTest.CreatesFile 3 0.00451813
+LoggerTest.AllSeverityLabelsAndOrdering 3 0.00526893
+LoggerTest.TimestampHasSixDigitMicroseconds 3 0.0071641
+LoggerTest.EmptyMessageAndComponent 3 0.0054383
+LoggerTest.LongMessageIsNotTruncated 3 0.00790587
+LoggerTest.OpensInAppendMode 3 0.0053652
+LoggerTest.DebugFlushesImmediately 3 0.0055413
+LoggerTest.InfoFlushesImmediately 3 0.0054726
+LoggerTest.WarnAndErrorPersistAfterDestruction 3 0.00541173
+LoggerTest.LatestErrorWins 3 0.00493703
+LoggerTest.CountsEveryMessageWithinWindow 3 0.00504037
+LoggerTest.RemovesSingleExpiredMessage 3 0.00504343
+LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary 3 0.00520117
+LoggerTest.TimestampUsesMockClock 3 0.0054632
+LoggerTest.LastErrorSnapshotRemainsStable 3 0.0053604
+LoggerTest.LastErrorSurvivesCallerBufferReuse 1 0.0148577
+LoggerTest.LastErrorSurvivesCallerMutation 1 0.0161735
+LoggerTest.RemovesAllExpiredMessagesAfterBurst 1 0.0166516
+LoggerTest.CountExpiresDuringIdlePeriod 1 0.0175722
+LoggerTest.ExactOneSecondBoundary 1 0.0167725
+LoggerTest.InvalidLevelRejected 1 0.0179599
+LoggerTest.OpenFailureIsReported 1 0.0166029
+LoggerTest.RollingCountIgnoresWallClockAdjustment 1 0.0191714
+---

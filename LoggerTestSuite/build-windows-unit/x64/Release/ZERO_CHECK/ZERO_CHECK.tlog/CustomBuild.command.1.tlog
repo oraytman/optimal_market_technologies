@@ -1,0 +1,10 @@
+^C:\SANDBOX\OPTIMAL_MARKET_TECHNOLOGIES\LOGGERTESTSUITE\BUILD-WINDOWS-UNIT\CMAKEFILES\F0D31C3790317C113993566F7669FBCC\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Sandbox/optimal_market_technologies/LoggerTestSuite -BC:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/LoggerTestSuite.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,25 @@
+Test project C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+    Start 12: LoggerTest.LastErrorSurvivesCallerBufferReuse
+1/8 Test #12: LoggerTest.LastErrorSurvivesCallerBufferReuse .......   Passed    0.01 sec
+    Start 13: LoggerTest.LastErrorSurvivesCallerMutation
+2/8 Test #13: LoggerTest.LastErrorSurvivesCallerMutation ..........   Passed    0.02 sec
+    Start 16: LoggerTest.RemovesAllExpiredMessagesAfterBurst
+3/8 Test #16: LoggerTest.RemovesAllExpiredMessagesAfterBurst ......   Passed    0.02 sec
+    Start 18: LoggerTest.CountExpiresDuringIdlePeriod
+4/8 Test #18: LoggerTest.CountExpiresDuringIdlePeriod .............   Passed    0.02 sec
+    Start 20: LoggerTest.ExactOneSecondBoundary
+5/8 Test #20: LoggerTest.ExactOneSecondBoundary ...................   Passed    0.02 sec
+    Start 21: LoggerTest.InvalidLevelRejected
+6/8 Test #21: LoggerTest.InvalidLevelRejected .....................   Passed    0.02 sec
+    Start 22: LoggerTest.OpenFailureIsReported
+7/8 Test #22: LoggerTest.OpenFailureIsReported ....................   Passed    0.02 sec
+    Start 23: LoggerTest.RollingCountIgnoresWallClockAdjustment
+8/8 Test #23: LoggerTest.RollingCountIgnoresWallClockAdjustment ...   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Label Time Summary:
+defects    =   0.14 sec*proc (8 tests)
+unit       =   0.14 sec*proc (8 tests)
+
+Total Test time (real) =   0.85 sec

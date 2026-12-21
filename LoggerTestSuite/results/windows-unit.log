@@ -1,0 +1,41 @@
+Test project C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+      Start  1: LoggerTest.InitialState
+ 1/16 Test  #1: LoggerTest.InitialState ...................................   Passed    0.01 sec
+      Start  2: LoggerTest.CreatesFile
+ 2/16 Test  #2: LoggerTest.CreatesFile ....................................   Passed    0.01 sec
+      Start  3: LoggerTest.AllSeverityLabelsAndOrdering
+ 3/16 Test  #3: LoggerTest.AllSeverityLabelsAndOrdering ...................   Passed    0.02 sec
+      Start  4: LoggerTest.TimestampHasSixDigitMicroseconds
+ 4/16 Test  #4: LoggerTest.TimestampHasSixDigitMicroseconds ...............   Passed    0.02 sec
+      Start  5: LoggerTest.EmptyMessageAndComponent
+ 5/16 Test  #5: LoggerTest.EmptyMessageAndComponent .......................   Passed    0.02 sec
+      Start  6: LoggerTest.LongMessageIsNotTruncated
+ 6/16 Test  #6: LoggerTest.LongMessageIsNotTruncated ......................   Passed    0.02 sec
+      Start  7: LoggerTest.OpensInAppendMode
+ 7/16 Test  #7: LoggerTest.OpensInAppendMode ..............................   Passed    0.02 sec
+      Start  8: LoggerTest.DebugFlushesImmediately
+ 8/16 Test  #8: LoggerTest.DebugFlushesImmediately ........................   Passed    0.02 sec
+      Start  9: LoggerTest.InfoFlushesImmediately
+ 9/16 Test  #9: LoggerTest.InfoFlushesImmediately .........................   Passed    0.02 sec
+      Start 10: LoggerTest.WarnAndErrorPersistAfterDestruction
+10/16 Test #10: LoggerTest.WarnAndErrorPersistAfterDestruction ............   Passed    0.02 sec
+      Start 11: LoggerTest.LatestErrorWins
+11/16 Test #11: LoggerTest.LatestErrorWins ................................   Passed    0.01 sec
+      Start 14: LoggerTest.CountsEveryMessageWithinWindow
+12/16 Test #14: LoggerTest.CountsEveryMessageWithinWindow .................   Passed    0.02 sec
+      Start 15: LoggerTest.RemovesSingleExpiredMessage
+13/16 Test #15: LoggerTest.RemovesSingleExpiredMessage ....................   Passed    0.02 sec
+      Start 17: LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary
+14/16 Test #17: LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary ...   Passed    0.02 sec
+      Start 19: LoggerTest.TimestampUsesMockClock
+15/16 Test #19: LoggerTest.TimestampUsesMockClock .........................   Passed    0.02 sec
+      Start 24: LoggerTest.LastErrorSnapshotRemainsStable
+16/16 Test #24: LoggerTest.LastErrorSnapshotRemainsStable .................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Label Time Summary:
+regression    =   0.26 sec*proc (16 tests)
+unit          =   0.26 sec*proc (16 tests)
+
+Total Test time (real) =   1.12 sec

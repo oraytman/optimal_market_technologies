@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="8"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-21T08:56:36"
+	>
+	<testcase name="LoggerTest.LastErrorSurvivesCallerBufferReuse" classname="LoggerTest.LastErrorSurvivesCallerBufferReuse" time="0.0148577" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.LastErrorSurvivesCallerBufferReuse
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.LastErrorSurvivesCallerBufferReuse
+[       OK ] LoggerTest.LastErrorSurvivesCallerBufferReuse (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.LastErrorSurvivesCallerMutation" classname="LoggerTest.LastErrorSurvivesCallerMutation" time="0.0161735" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.LastErrorSurvivesCallerMutation
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.LastErrorSurvivesCallerMutation
+[       OK ] LoggerTest.LastErrorSurvivesCallerMutation (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.RemovesAllExpiredMessagesAfterBurst" classname="LoggerTest.RemovesAllExpiredMessagesAfterBurst" time="0.0166516" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.RemovesAllExpiredMessagesAfterBurst
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.RemovesAllExpiredMessagesAfterBurst
+[       OK ] LoggerTest.RemovesAllExpiredMessagesAfterBurst (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.CountExpiresDuringIdlePeriod" classname="LoggerTest.CountExpiresDuringIdlePeriod" time="0.0175722" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.CountExpiresDuringIdlePeriod
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.CountExpiresDuringIdlePeriod
+[       OK ] LoggerTest.CountExpiresDuringIdlePeriod (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.ExactOneSecondBoundary" classname="LoggerTest.ExactOneSecondBoundary" time="0.0167725" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.ExactOneSecondBoundary
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.ExactOneSecondBoundary
+[       OK ] LoggerTest.ExactOneSecondBoundary (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.InvalidLevelRejected" classname="LoggerTest.InvalidLevelRejected" time="0.0179599" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.InvalidLevelRejected
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.InvalidLevelRejected
+[       OK ] LoggerTest.InvalidLevelRejected (4 ms)
+[----------] 1 test from LoggerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.OpenFailureIsReported" classname="LoggerTest.OpenFailureIsReported" time="0.0166029" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.OpenFailureIsReported
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.OpenFailureIsReported
+[       OK ] LoggerTest.OpenFailureIsReported (3 ms)
+[----------] 1 test from LoggerTest (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="LoggerTest.RollingCountIgnoresWallClockAdjustment" classname="LoggerTest.RollingCountIgnoresWallClockAdjustment" time="0.0191714" status="run">
+		<properties>
+			<property name="cmake_labels" value="defects;unit"/>
+		</properties>
+		<system-out>Running main() from gmock_main.cc
+Note: Google Test filter = LoggerTest.RollingCountIgnoresWallClockAdjustment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggerTest
+[ RUN      ] LoggerTest.RollingCountIgnoresWallClockAdjustment
+[       OK ] LoggerTest.RollingCountIgnoresWallClockAdjustment (5 ms)
+[----------] 1 test from LoggerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Sandbox\optimal_market_technologies\LoggerTestSuite\build-windows-unit\CMakeFiles\f0d31c3790317c113993566f7669fbcc\clean_all_binaries.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Sandbox\optimal_market_technologies\LoggerTestSuite\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Sandbox\optimal_market_technologies\LoggerTestSuite\build-windows-unit\CMakeFiles\clean_all_binaries" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{27A754D7-3BC1-3722-90FF-D58576B7501E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

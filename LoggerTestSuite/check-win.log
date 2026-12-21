@@ -1,0 +1,78 @@
+-- Building for: Visual Studio 18 2026
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- The CXX compiler identification is MSVC 19.52.37032.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The C compiler identification is MSVC 19.52.37032.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Testing src/logger.cpp
+-- Configuring done (8.1s)
+-- Generating done (0.4s)
+-- Build files have been written to: C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+MSBuild version 18.13.2-1.26607.2+b9476667e for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule C:/Sandbox/optimal_market_technologies/LoggerTestSuite-Experimental/out/build/x64-debug/_deps/googletest-src/googlemock/CMakeLists.txt
+  gtest-all.cc
+  gmock-all.cc
+  gmock_main.cc
+  Generating Code...
+  gmock_main.vcxproj -> C:\Sandbox\optimal_market_technologies\LoggerTestSuite\build-windows-unit\lib\Release\gmock_main.lib
+  Building Custom Rule C:/Sandbox/optimal_market_technologies/LoggerTestSuite/CMakeLists.txt
+  logger_test.cpp
+  logger_tests.vcxproj -> C:\Sandbox\optimal_market_technologies\LoggerTestSuite\build-windows-unit\Release\logger_tests.exe
+Test project C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit
+      Start  1: LoggerTest.InitialState
+ 1/16 Test  #1: LoggerTest.InitialState ...................................   Passed    0.01 sec
+      Start  2: LoggerTest.CreatesFile
+ 2/16 Test  #2: LoggerTest.CreatesFile ....................................   Passed    0.01 sec
+      Start  3: LoggerTest.AllSeverityLabelsAndOrdering
+ 3/16 Test  #3: LoggerTest.AllSeverityLabelsAndOrdering ...................   Passed    0.02 sec
+      Start  4: LoggerTest.TimestampHasSixDigitMicroseconds
+ 4/16 Test  #4: LoggerTest.TimestampHasSixDigitMicroseconds ...............   Passed    0.02 sec
+      Start  5: LoggerTest.EmptyMessageAndComponent
+ 5/16 Test  #5: LoggerTest.EmptyMessageAndComponent .......................   Passed    0.02 sec
+      Start  6: LoggerTest.LongMessageIsNotTruncated
+ 6/16 Test  #6: LoggerTest.LongMessageIsNotTruncated ......................   Passed    0.03 sec
+      Start  7: LoggerTest.OpensInAppendMode
+ 7/16 Test  #7: LoggerTest.OpensInAppendMode ..............................   Passed    0.02 sec
+      Start  8: LoggerTest.DebugFlushesImmediately
+ 8/16 Test  #8: LoggerTest.DebugFlushesImmediately ........................   Passed    0.02 sec
+      Start  9: LoggerTest.InfoFlushesImmediately
+ 9/16 Test  #9: LoggerTest.InfoFlushesImmediately .........................   Passed    0.02 sec
+      Start 10: LoggerTest.WarnAndErrorPersistAfterDestruction
+10/16 Test #10: LoggerTest.WarnAndErrorPersistAfterDestruction ............   Passed    0.02 sec
+      Start 11: LoggerTest.LatestErrorWins
+11/16 Test #11: LoggerTest.LatestErrorWins ................................   Passed    0.02 sec
+      Start 14: LoggerTest.CountsEveryMessageWithinWindow
+12/16 Test #14: LoggerTest.CountsEveryMessageWithinWindow .................   Passed    0.02 sec
+      Start 15: LoggerTest.RemovesSingleExpiredMessage
+13/16 Test #15: LoggerTest.RemovesSingleExpiredMessage ....................   Passed    0.02 sec
+      Start 17: LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary
+14/16 Test #17: LoggerTest.RetainsUnexpiredMessagesAcrossSecondBoundary ...   Passed    0.02 sec
+      Start 19: LoggerTest.TimestampUsesMockClock
+15/16 Test #19: LoggerTest.TimestampUsesMockClock .........................   Passed    0.03 sec
+      Start 24: LoggerTest.LastErrorSnapshotRemainsStable
+16/16 Test #24: LoggerTest.LastErrorSnapshotRemainsStable .................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Label Time Summary:
+regression    =   0.30 sec*proc (16 tests)
+unit          =   0.30 sec*proc (16 tests)
+
+Total Test time (real) =   1.02 sec

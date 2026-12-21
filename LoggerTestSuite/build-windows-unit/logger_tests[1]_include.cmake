@@ -1,0 +1,1 @@
+include("C:/Sandbox/optimal_market_technologies/LoggerTestSuite/build-windows-unit/logger_tests[1]_include-${CTEST_CONFIGURATION_TYPE}.cmake")
