@@ -106,6 +106,21 @@ After the full build, run any of these commands to isolate a failure. The demo w
 
 Each command cleans only the specified build directory and preserves the CMake cache.
 
+## Full cleanup across platforms
+
+Stop builds and tests first. From the project root, preview the cleanup and then run it with CMake 3.21 or newer.
+
+```sh
+cmake -DDRY_RUN=ON -P clean-all.cmake
+cmake -P clean-all.cmake
+```
+
+Equivalent commands are `.\run_all_tests.cmd clean-all` in PowerShell and `bash ./run_logger_tests clean-all` in Linux Bash. Each cleans **both Windows and Linux outputs** in the current checkout.
+
+This removes generated build directories, including cached dependencies, generated Visual Studio solutions, the entire `results/` directory, and known demo logs and executables. Save any reports you need first. The next build reconfigures CMake and may download dependencies again. Unrelated files outside these output locations and IDE settings are preserved. Custom builds outside the project are left alone.
+
+For a configured build, `cmake --build build-linux --target clean-all` removes other outputs but keeps the build directory running the target. Use the standalone command above to remove that directory too.
+
 ## Other environments
 
 - **Git Bash on Windows** uses MSYS2 UCRT64 when available. Set `UCRT64_BIN` if the tools are outside `/c/msys64/ucrt64/bin`. The default Windows Bash target runs regression tests. Use `bash ./run_logger_tests sanitizers` without extra arguments for the MSVC ASan harness.

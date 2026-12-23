@@ -5,6 +5,9 @@ case "${1:-}" in
     src/logger.cpp) shift ;;
 esac
 options=(-DBUILD_TESTING=ON -DLOGGER_BUILD_UNIT_TESTS=ON)
+if [[ "${1:-}" == clean-all ]]; then
+    exec cmake -P clean-all.cmake
+fi
 case "$(uname -s)" in
     MINGW*|MSYS*|CYGWIN*)
         if [[ "${1:-}" == sanitizers && $# == 1 ]]; then
@@ -40,7 +43,7 @@ case "${1:-all}" in
     clean)
         [[ -f "$build/CMakeCache.txt" ]] || exit 0
         exec cmake --build "$build" --target clean ;;
-    -h|--help) echo 'Usage: ./run_logger_tests [src/logger.cpp] [all|regression|defects|sanitizers|clean] [CMake options]'; exit 0 ;;
+    -h|--help) echo 'Usage: ./run_logger_tests [src/logger.cpp] [all|regression|defects|sanitizers|clean|clean-all] [CMake options]'; exit 0 ;;
     -*) target=run_logger_tests ;;
     *) echo "Unknown suite: $1" >&2; exit 2 ;;
 esac

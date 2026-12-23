@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions
 pushd "%~dp0" || exit /b 1
+if /i "%~1"=="clean-all" goto fullclean
 set "linux=0"
 set "windows=0"
 if /i not "%~1"=="--with-wsl" goto native
@@ -22,6 +23,12 @@ if "%windows%"=="0" (echo Windows PASS) else (echo Windows FAILED)
 if not "%linux%%windows%"=="00" exit /b 1
 exit /b 0
 
+:fullclean
+call :windows clean-all
+set "rc=%errorlevel%"
+popd
+exit /b %rc%
+
 :windows
 setlocal
 set "vswhere=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -30,6 +37,10 @@ for /f "usebackq delims=" %%I in (`"%vswhere%" -latest -products * -requires Mic
 if not defined vsroot exit /b 1
 call "%vsroot%\Common7\Tools\VsDevCmd.bat" -arch=x64 -no_logo || exit /b 1
 cd /d "%~dp0" || exit /b 1
+if /i "%~1"=="clean-all" (
+    cmake -P clean-all.cmake || exit /b 1
+    exit /b 0
+)
 if not defined BUILD_DIR set "BUILD_DIR=build-windows-unit"
 if not defined LOGGER_CONFIG set "LOGGER_CONFIG=Release"
 set "deps="

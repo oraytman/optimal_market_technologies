@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.21)
 project(LoggerTestSuite LANGUAGES CXX)
+add_custom_target(clean-all
+  COMMAND "${CMAKE_COMMAND}" "-DACTIVE_BUILD=${CMAKE_BINARY_DIR}"
+          -P "${CMAKE_CURRENT_SOURCE_DIR}/clean-all.cmake"
+  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+  VERBATIM)
 set(logger_file src/logger.cpp)
 set(CMAKE_CXX_STANDARD 17 CACHE STRING "Logger C++ standard")
 option(LOGGER_MSVC_LATEST "Use the MSVC draft language mode" OFF)
