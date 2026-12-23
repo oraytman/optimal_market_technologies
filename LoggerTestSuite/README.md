@@ -1,85 +1,144 @@
 # LoggerTestSuite
 
-The C++17 unit tests, demo and sanitizer harnesses use `src/logger.cpp`.
-It serializes access to each logger and copies error messages. The pointer returned by
-`getLastError()` lasts until the next call to that getter on the same thread or thread exit.
-Use CMake 3.21 or newer and run commands from the project root.
+Build and test the C++17 logger in [src/logger.cpp](src/logger.cpp). Run commands from the directory containing this README and CMakeLists.txt.
 
-Run `./run_logger_tests sanitizers` to test the same implementation.
+## Windows 11
 
-> [!WARNING]
-> **ThreadSanitizer (TSan) and UndefinedBehaviorSanitizer (UBSan) are not implemented in the native Windows 11 runners.** Use Linux or WSL for both.
-> The MSVC harness uses AddressSanitizer (ASan) only. Its `threads` and `undefined` scenarios exercise those code paths under ASan. A passing run provides no TSan or UBSan coverage.
+Install Visual Studio 2026 with the x64 C++ build tools, CMake tools for Windows, and C++ AddressSanitizer. Use a CMake version that supports your Visual Studio generator. The project requires at least CMake 3.21.
 
-## Windows 11 with Visual Studio
-
-Install the x64 C++ tools, CMake and the MSVC AddressSanitizer component. In PowerShell or Command Prompt, choose a command below.
-
-| Command | Runs |
-| --- | --- |
-| `.\run_logger_tests.cmd` | Unit tests excluding known defects, same as `all` |
-| `.\run_logger_tests.cmd regression` | Regression tests |
-| `.\run_logger_tests.cmd defects` | Eight known defect checks listed in `tests/labels.cmake` |
-| `.\run_logger_tests.cmd harness` | Memory, threading and arithmetic scenarios under ASan |
-| `.\run_logger_tests.cmd clean` | Cleans the unit build and keeps reports |
-
-Check `$LASTEXITCODE` in PowerShell. Unit runs write text and JUnit reports to `results/windows-<suite>.log` and `.xml`. The default suite uses `unit`. The harness writes `results/windows-harness.log` and a separate log per scenario.
-
-Override `build-windows-unit`, Release and one build job with `BUILD_DIR`, `LOGGER_CONFIG` and `JOBS`. For offline builds, set `GOOGLETEST_ROOT` to a GoogleTest source tree containing GoogleMock.
-
-## Windows 11 with Git Bash
-
-The Bash runner uses MSYS2 UCRT64 from `/c/msys64/ucrt64/bin` when available. Set `UCRT64_BIN` for another location. It defaults to regression tests. In Git Bash, `./run_logger_tests sanitizers` builds the Visual Studio ASan harness in `build-windows-sanitizers` without building GoogleTest or GoogleMock. Use WSL for TSan and UBSan.
-
-```bash
-./run_logger_tests regression
-./run_logger_tests defects
-./run_logger_tests clean
-```
-
-## Linux, WSL and macOS
-
-Use separate build directories for each platform and compiler. On Ubuntu, install `build-essential`, `cmake`, `libgtest-dev` and `libgmock-dev`.
-
-```bash
-bash run_logger_tests regression
-bash run_logger_tests defects
-bash run_logger_tests all
-```
-
-On these platforms, `all` runs all unit tests including known defects. Reports use the platform and test label in `results/`.
-
-### Sanitizers on Linux or WSL
-
-Run `bash run_logger_tests sanitizers` to build and run the sanitizer tests in
-`build-linux-sanitizers` without GoogleTest. Linux reports go to
-`results/linux-sanitizers.log` and `results/linux-sanitizers.xml`.
-Pass `-DLOGGER_ENABLE_TSAN=OFF` to omit TSan or `-DLOGGER_ENABLE_TSAN=ON` to restore it.
-
-Use GCC or Clang with the sanitizer runtimes installed. Build and run the three executables separately from the unit suite.
-
-```bash
-cmake -S . -B build-linux-sanitizers -DLOGGER_BUILD_UNIT_TESTS=OFF -DLOGGER_BUILD_SANITIZERS=ON -DLOGGER_ENABLE_TSAN=ON
-cmake --build build-linux-sanitizers --target logger_asan logger_tsan logger_ubsan
-ctest --test-dir build-linux-sanitizers -L sanitizer --no-tests=error --output-on-failure
-```
-
-To run one check, replace `-L sanitizer` with `-R logger_tsan`, `-R logger_ubsan` or `-R logger_asan`.
-
-## Generate Visual Studio 2026 solutions
-
-Use PowerShell in the project root with Visual Studio 2026 x64 C++ tools and CMake 4.3 or newer.
+In PowerShell, run the full Windows suite with one command.
 
 ```powershell
-.\Generate-Solutions.ps1
-.\Generate-Solutions.ps1 -Standard 98 -Build
-.\Generate-Solutions.ps1 -Standard 20 -Build
-Start-Process .\solutions\cpp20\LoggerTestSuite.slnx
+.\run_all_tests.cmd
 ```
 
-Omit -Standard to generate all eight solutions. Add -Build to compile the Release target. Generation and compilation do not run tests.
+This builds the demo, GoogleTest/GoogleMock tests, and smoke test in `build-windows-unit` (Release by default). It runs all CTest tests, including the `defects` group, then runs the AddressSanitizer harness in `build-windows-sanitizers`. It does not start WSL. Check `$LASTEXITCODE` for the overall result. Zero means all requested checks passed.
 
-- 98, 03, 11 and 14 use MSYS2 UCRT64 GCC inside a Visual Studio custom project. Set UCRT64_BIN if installed outside C:\msys64\ucrt64\bin. The logger_demo target builds src/logger.cpp directly. In C++98 and C++03, getLastError() uses a per-instance snapshot valid until the next getter call on that logger or its destruction.
-- 17, 20, 23 and latest use MSVC and build logger_tests with GoogleTest and GoogleMock. Pass -GoogleTest to override C:\Sandbox\googletest. The latest mode tracks the installed compiler's draft standard.
+| PowerShell command | Purpose |
+| --- | --- |
+| `.\run_all_tests.cmd --with-wsl` | Run Linux in the default WSL distribution first, then Windows. Either platform failing or being unavailable produces a nonzero exit code. |
+| `.\run-harness.cmd` | Run only the Windows AddressSanitizer harness. |
+| `.\run_logger_tests.cmd clean` | Clean the Windows unit build while keeping its CMake cache and reports. |
 
-Keep each solution in its solutions\cpp<mode> directory alongside the generated projects. Regenerate after moving the source tree.
+**Windows sanitizer coverage.** The `memory`, `threads`, and `undefined` scenarios all run under AddressSanitizer (ASan). Use Linux or WSL for ThreadSanitizer (TSan) and UndefinedBehaviorSanitizer (UBSan).
+
+For a focused run after the default Release build, select a CTest label in PowerShell.
+
+```powershell
+ctest --test-dir build-windows-unit -C Release -L regression --output-on-failure
+ctest --test-dir build-windows-unit -C Release -L defects --output-on-failure
+```
+
+The `defects` label identifies historical bug checks in [tests/labels.cmake](tests/labels.cmake). They are expected to pass. The older `run_logger_tests.cmd` default excludes this group and continues into the harness.
+
+## Linux only (native Linux or a WSL Linux shell)
+
+Run the commands in this section from **Bash on Linux**. On Windows, open Ubuntu in WSL first. Do not paste these blocks into PowerShell, Command Prompt, or Git Bash. Start in the project root. For the Windows checkout in WSL, the path is `/mnt/c/Sandbox/optimal_market_technologies/LoggerTestSuite`.
+
+### Install dependencies on Ubuntu or Debian
+
+```bash
+(
+  set -e
+  [[ "$(uname -s)" == Linux ]] || { echo "Run in Linux Bash." >&2; exit 1; }
+  sudo apt update
+  sudo apt install -y build-essential cmake git libgtest-dev libgmock-dev
+)
+```
+
+### Build and run all Linux tests
+
+The following block stops on the first failure. It uses a subshell so your existing build settings remain unchanged.
+
+```bash
+(
+  set -e
+  [[ "$(uname -s)" == Linux ]] || { echo "Run in Linux Bash." >&2; exit 1; }
+  unset BUILD_DIR
+  bash ./run_logger_tests all
+  cmake --build build-linux --target logger_smoke
+  ctest --test-dir build-linux -L smoke --no-tests=error --output-on-failure
+  bash ./run_logger_tests sanitizers
+)
+```
+
+On Linux, `all` runs the unit tests only. Use `regression` or `defects` in place of `all` to select a subset. The sanitizer command builds separate ASan, UBSan, and TSan executables in `build-linux-sanitizers` without GoogleTest. Use GCC or Clang with the corresponding sanitizer runtimes installed.
+
+To repeat just the thread check after building the sanitizers, run
+
+```bash
+(
+  set -e
+  [[ "$(uname -s)" == Linux ]] || { echo "Run in Linux Bash." >&2; exit 1; }
+  ctest --test-dir build-linux-sanitizers -R '^logger_tsan$' --no-tests=error --output-on-failure
+)
+```
+
+If the platform lacks TSan, append `-DLOGGER_ENABLE_TSAN=OFF` to the sanitizer command. This omits thread-race coverage. The setting persists in the CMake cache until you pass `-DLOGGER_ENABLE_TSAN=ON`.
+
+### Run selected Linux tests
+
+After the full build, run any of these commands to isolate a failure. The demo writes `app.log` inside `build-linux`.
+
+```bash
+(
+  set -e
+  [[ "$(uname -s)" == Linux ]] || { echo "Run in Linux Bash." >&2; exit 1; }
+  cmake --build build-linux --target logger_demo
+  (cd build-linux && ./logger_demo)
+  ctest --test-dir build-linux -L regression --output-on-failure --no-tests=error
+  ctest --test-dir build-linux -L defects --output-on-failure --no-tests=error
+  ctest --test-dir build-linux-sanitizers -R '^logger_asan$' --output-on-failure --no-tests=error
+  ctest --test-dir build-linux-sanitizers -R '^logger_ubsan$' --output-on-failure --no-tests=error
+)
+```
+
+### Clean Linux builds
+
+```bash
+(
+  set -e
+  [[ "$(uname -s)" == Linux ]] || { echo "Run in Linux Bash." >&2; exit 1; }
+  BUILD_DIR=build-linux bash ./run_logger_tests clean
+  BUILD_DIR=build-linux-sanitizers bash ./run_logger_tests clean
+)
+```
+
+Each command cleans only the specified build directory and preserves the CMake cache.
+
+## Other environments
+
+- **Git Bash on Windows** uses MSYS2 UCRT64 when available. Set `UCRT64_BIN` if the tools are outside `/c/msys64/ucrt64/bin`. The default Windows Bash target runs regression tests. Use `bash ./run_logger_tests sanitizers` without extra arguments for the MSVC ASan harness.
+- **macOS** requires CMake and a C++17 compiler. Run `BUILD_DIR=build-macos bash ./run_logger_tests all` to keep the build separate. Sanitizer availability depends on the installed compiler and runtimes.
+- **Visual Studio** can open the project folder directly. Select `windows-debug` for MSVC or `wsl-debug` / `wsl-release` for GCC in WSL. These presets disable sanitizer targets. Use the harness commands above for sanitizer coverage.
+
+## Reports and configuration
+
+| Run | Reports under `results/` |
+| --- | --- |
+| Windows full CTest run | `windows-all.log`, `windows-all.xml` |
+| Windows ASan | `windows-harness.log` and one log per scenario |
+| Linux unit tests | `linux-unit.log`, `linux-unit.xml` |
+| Linux sanitizers | `linux-sanitizers.log`, `linux-sanitizers.xml` |
+
+The XML files use JUnit format. Direct CTest commands print results to the terminal. Check report timestamps when a build fails before tests start.
+
+- `BUILD_DIR` overrides the build directory. Keep separate directories for different platforms, compilers, and sanitizer builds.
+- `LOGGER_CONFIG` selects the build configuration. The runners default to Release.
+- CMake looks for installed GoogleTest and GoogleMock packages, then fetches GoogleTest v1.15.2 from GitHub if needed. For an offline source tree containing both libraries, set `GOOGLETEST_ROOT` for the Windows runner or pass `-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/absolute/path/to/googletest` after `all` in Bash.
+
+## Logger behavior
+
+- `getLastError()` returns an owned `std::optional<std::string>` snapshot. Before the first error it returns `std::nullopt`. An empty error message is a present value.
+- `getMessagesLastSecond()` uses a monotonic clock. Messages expire at exactly one second, including during idle periods. Log timestamps use local wall time with six fractional digits.
+- Invalid log levels throw `std::invalid_argument`. File-open failures throw `std::ios_base::failure`.
+
+## Generate a Visual Studio 2026 solution
+
+With CMake 4.3 or newer and the Visual Studio x64 C++ tools, select a standard supported by the current logger.
+
+```powershell
+.\Generate-Solutions.ps1 -Standard 17 -Build
+```
+
+Use `-GoogleTest` to override the script's default source tree at `C:\Sandbox\googletest`. Generating and building the solution does not run the tests. The current source requires C++17 or newer.
