@@ -147,13 +147,13 @@ private:
         std::time_t seconds = WallClock::to_time_t(whole);
         std::tm local{};
 #ifdef _WIN32
-        if (localtime_s(&local, &seconds) != 0) return {};        
+        if (localtime_s(&local, &seconds) != 0) return {};
 #else
         if (!localtime_r(&seconds, &local)) return {};
 #endif
         char timeOfDay[16]{};
         std::strftime(timeOfDay, sizeof timeOfDay, "%H:%M:%S", &local);
-        char result[32]{};
+        char result[64]{};
         std::snprintf(result, sizeof result, "%s.%06ld", timeOfDay,
                       static_cast<long>(fraction.count()));
         return result;

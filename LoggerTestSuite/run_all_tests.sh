@@ -1,58 +1,153 @@
 #!/usr/bin/env bash
+#[=[
+# Bash selects the native toolchain. PowerShell runs this same file via cmake -P.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-case "${1:-}" in
-    src/logger.cpp) shift ;;
-esac
-# Normalize long-form suite flags before forwarding CMake options.
-case "${1:-}" in
-    --all|--flood|--demo|--regression|--defects|--sanitizers|--clean|--clean-all)
-        set -- "${1#--}" "${@:2}" ;;
-esac
-options=(-DBUILD_TESTING=ON -DLOGGER_BUILD_UNIT_TESTS=ON)
-if [[ "${1:-}" == clean-all ]]; then
-    exec cmake -P clean-all.cmake
-fi
 case "$(uname -s)" in
     MINGW*|MSYS*|CYGWIN*)
-        if [[ "${1:-}" == sanitizers && $# == 1 ]]; then
-            MSYS2_ARG_CONV_EXCL='*' exec cmd.exe /d /c run-harness.cmd
-        fi
-        [[ "${1:-}" == clean ]] || echo "WARNING: TSan and UBSan are not implemented in this suite for native Windows 11. Use Linux or WSL for both." >&2
-        # Git Bash does not normally inherit the MSYS2 UCRT64 toolchain.
-        ucrt_bin="${UCRT64_BIN:-/c/msys64/ucrt64/bin}"
-        if [[ -x "$ucrt_bin/cmake.exe" && -x "$ucrt_bin/ninja.exe" && -x "$ucrt_bin/g++.exe" ]]; then
-            export PATH="$ucrt_bin:$PATH"
-        fi
-        build="${BUILD_DIR:-build-windows-bash}"
-        options+=(-DLOGGER_BUILD_SANITIZERS=OFF)
-        if [[ ! -f "$build/CMakeCache.txt" ]] && command -v ninja >/dev/null; then
-            export CMAKE_GENERATOR="${CMAKE_GENERATOR:-Ninja}"
-        fi
-        if [[ "${1:-}" == sanitizers ]]; then
-            echo "Use ./run_logger_tests sanitizers without extra options for MSVC ASan. Use WSL for other configurations." >&2
-            exit 2
-        fi
+        bin="${UCRT64_BIN:-/c/msys64/ucrt64/bin}"
+        for tool in cmake ctest ninja g++; do
+            [[ -x "$bin/$tool.exe" ]] || { echo "Missing $bin/$tool.exe" >&2; exit 1; }
+        done
+        export PATH="$bin:$PATH"
+        exec "$bin/cmake.exe" -DLOGGER_GIT_BASH=ON -P run_all_tests.sh -- "$@"
         ;;
-    *) build="${BUILD_DIR:-build-linux}" ;;
+    *) exec cmake -P run_all_tests.sh -- "$@" ;;
 esac
+: <<'#[[END]]'
+#]=]
+cmake_minimum_required(VERSION 3.21)
+set(root "${CMAKE_CURRENT_LIST_DIR}")
+set(mode all)
+math(EXPR last "${CMAKE_ARGC} - 1")
+foreach(i RANGE 1 ${last})
+  if("${CMAKE_ARGV${i}}" STREQUAL "--")
+    if(i LESS last)
+      math(EXPR index "${i} + 1")
+      string(REGEX REPLACE "^--" "" mode "${CMAKE_ARGV${index}}")
+      if(index LESS last)
+        message(FATAL_ERROR "Specify only one suite")
+      endif()
+    endif()
+    break()
+  endif()
+endforeach()
+set(usage "Modes: all, unit, smoke, regression, defects, flood, demo, harness, sanitizers, clean, clean-all")
+if(mode MATCHES "^(help|-h)$")
+  message(STATUS "${usage}")
+  return()
+elseif(mode STREQUAL "clean-all")
+  include("${root}/clean-all.cmake")
+  return()
+elseif(NOT mode MATCHES "^(all|unit|smoke|regression|defects|flood|demo|harness|sanitizers|clean)$")
+  message(FATAL_ERROR "${usage}")
+endif()
 
-config="${LOGGER_CONFIG:-Release}"
-case "${1:-all}" in
-    all|flood) target=run_logger_tests ;;
-    demo) target=run_logger_demo ;;
-    regression|defects) target="run_logger_$1" ;;
-    sanitizers)
-        build="${BUILD_DIR:-build-$(uname -s | tr A-Z a-z)-sanitizers}"
-        options=(-DBUILD_TESTING=ON -DLOGGER_BUILD_UNIT_TESTS=OFF -DLOGGER_BUILD_SANITIZERS=ON)
-        target=run_logger_sanitizers ;;
-    clean)
-        [[ -f "$build/CMakeCache.txt" ]] || exit 0
-        exec cmake --build "$build" --target clean ;;
-    -h|--help) echo 'Usage: ./run_all_tests.sh [src/logger.cpp] [all|flood|demo|regression|defects|sanitizers|clean|clean-all] [CMake options]'; exit 0 ;;
-    -*) target=run_logger_tests ;;
-    *) echo "Unknown suite: $1" >&2; exit 2 ;;
-esac
-if [[ $# -gt 0 && $1 != -* ]]; then shift; fi
-cmake -S . -B "$build" -DCMAKE_BUILD_TYPE="$config" "${options[@]}" "$@"
-exec cmake --build "$build" --config "$config" --target "$target" --parallel "${JOBS:-2}"
+function(run)
+  execute_process(COMMAND ${ARGV} WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)
+endfunction()
+
+set(config Release)
+if(DEFINED ENV{LOGGER_CONFIG})
+  set(config "$ENV{LOGGER_CONFIG}")
+endif()
+set(jobs 2)
+if(DEFINED ENV{JOBS})
+  set(jobs "$ENV{JOBS}")
+endif()
+set(options "-DCMAKE_BUILD_TYPE=${config}" -DBUILD_TESTING=ON)
+if(LOGGER_GIT_BASH)
+  set(platform gitbash)
+  list(APPEND options -G Ninja -DCMAKE_CXX_COMPILER=g++)
+elseif(CMAKE_HOST_WIN32)
+  set(platform windows)
+  list(APPEND options -G "Visual Studio 18 2026" -DCMAKE_DISABLE_FIND_PACKAGE_GTest=ON)
+else()
+  string(TOLOWER "${CMAKE_HOST_SYSTEM_NAME}" platform)
+  if(platform STREQUAL "linux")
+    set(ENV{CXX} "g++")
+  endif()
+endif()
+set(base "${root}/build-${platform}")
+set(unit "${base}")
+if(platform STREQUAL "windows")
+  set(unit "${base}-unit")
+endif()
+set(harness "${base}-sanitizers")
+set(demo "${base}-demo")
+if(DEFINED ENV{BUILD_DIR})
+  get_filename_component(unit "$ENV{BUILD_DIR}" ABSOLUTE BASE_DIR "${root}")
+endif()
+if(DEFINED ENV{SANITIZER_BUILD_DIR})
+  get_filename_component(harness "$ENV{SANITIZER_BUILD_DIR}" ABSOLUTE BASE_DIR "${root}")
+endif()
+if(DEFINED ENV{DEMO_BUILD_DIR})
+  get_filename_component(demo "$ENV{DEMO_BUILD_DIR}" ABSOLUTE BASE_DIR "${root}")
+endif()
+if(unit STREQUAL harness OR unit STREQUAL demo OR harness STREQUAL demo)
+  message(FATAL_ERROR "Use distinct unit, harness and demo directories")
+endif()
+
+function(build dir)
+  run("${CMAKE_COMMAND}" --build "${dir}" --config "${config}" --parallel "${jobs}" --target ${ARGN})
+endfunction()
+function(check dir name)
+  file(MAKE_DIRECTORY "${root}/results")
+  set(report "${root}/results/${platform}-${name}")
+  run("${CMAKE_CTEST_COMMAND}" --test-dir "${dir}" -C "${config}" --no-tests=error
+      --output-on-failure --output-log "${report}.log" --output-junit "${report}.xml" ${ARGN})
+endfunction()
+
+if(mode STREQUAL "clean")
+  foreach(dir IN ITEMS "${unit}" "${harness}" "${demo}")
+    if(EXISTS "${dir}/CMakeCache.txt")
+      build("${dir}" clean)
+    endif()
+  endforeach()
+  return()
+endif()
+if(mode STREQUAL "demo")
+  run("${CMAKE_COMMAND}" -S . -B "${demo}" ${options} -DLOGGER_BUILD_UNIT_TESTS=OFF -DLOGGER_BUILD_SANITIZERS=OFF)
+  build("${demo}" logger_demo)
+  set(exe logger_demo)
+  if(CMAKE_HOST_WIN32)
+    set(exe logger_demo.exe)
+  endif()
+  if(EXISTS "${demo}/${config}/${exe}")
+    run("${demo}/${config}/${exe}")
+  else()
+    run("${demo}/${exe}")
+  endif()
+  return()
+endif()
+
+if(NOT mode MATCHES "^(harness|sanitizers)$")
+  set(deps)
+  if(DEFINED ENV{GOOGLETEST_ROOT})
+    list(APPEND deps "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=$ENV{GOOGLETEST_ROOT}")
+  elseif(EXISTS "${unit}/_deps/googletest-src/googlemock/CMakeLists.txt")
+    list(APPEND deps "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${unit}/_deps/googletest-src")
+  endif()
+  run("${CMAKE_COMMAND}" -S . -B "${unit}" ${options} ${deps}
+      -DLOGGER_BUILD_UNIT_TESTS=ON -DLOGGER_BUILD_SANITIZERS=OFF)
+  build("${unit}" logger_tests logger_smoke logger_demo)
+  if(mode STREQUAL "all")
+    check("${unit}" all)
+  elseif(mode STREQUAL "flood")
+    check("${unit}" flood -R SustainedLoginFailureFlood)
+  else()
+    check("${unit}" "${mode}" -L "^${mode}$")
+  endif()
+endif()
+if(mode MATCHES "^(all|harness|sanitizers)$")
+  run("${CMAKE_COMMAND}" -S . -B "${harness}" ${options}
+      -DLOGGER_BUILD_UNIT_TESTS=OFF -DLOGGER_BUILD_SANITIZERS=ON -DLOGGER_ENABLE_TSAN=ON)
+  if(CMAKE_HOST_WIN32)
+    build("${harness}" logger_harness)
+    check("${harness}" harness -L "^harness$")
+  else()
+    build("${harness}" logger_asan logger_ubsan logger_tsan)
+    check("${harness}" sanitizers -L "^sanitizer$")
+  endif()
+endif()
+#[[END]]
