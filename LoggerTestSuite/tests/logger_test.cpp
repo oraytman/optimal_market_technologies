@@ -568,3 +568,23 @@ TEST_F(LoggerTest, LastErrorOutlivesLoggerAndSource) {
     }
     EXPECT_EQ(snapshot, "failure");
 }
+
+TEST(ThreadSafeListTest, SizeTracksEveryRemovalPath) {
+    ThreadSafeList<int> items;
+    int value = 0;
+    items.pop_front();
+    EXPECT_FALSE(items.try_pop_front(value));
+    EXPECT_EQ(items.size(), 0u);
+    for (int i = 0; i < 5; ++i) items.push_back(i);
+    EXPECT_EQ(items.size(), 5u);
+    ASSERT_TRUE(items.try_pop_front(value));
+    EXPECT_EQ(value, 0);
+    EXPECT_EQ(items.size(), 4u);
+    items.pop_front();
+    EXPECT_EQ(items.size(), 3u);
+    items.pop_front_while([](int n) { return n < 4; });
+    EXPECT_EQ(items.size(), 1u);
+    ASSERT_TRUE(items.try_pop_front(value));
+    EXPECT_EQ(value, 4);
+    EXPECT_EQ(items.size(), 0u);
+}

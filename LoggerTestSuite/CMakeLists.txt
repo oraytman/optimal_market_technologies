@@ -27,6 +27,22 @@ option(LOGGER_BUILD_BENCHMARKS "Build Google Benchmark executable" OFF)
 option(LOGGER_BUILD_SANITIZERS "Build separate sanitizer executables" ON)
 option(LOGGER_ENABLE_TSAN "Build TSan target (requires functional TSan runtime)" ON)
 
+option(LOGGER_COVERAGE "Instrument unit and smoke tests for LCOV" OFF)
+string(TOLOWER "${CMAKE_SYSTEM_NAME}" platform)
+set(report_dir "${CMAKE_CURRENT_SOURCE_DIR}/results")
+if(MINGW)
+  set(platform gitbash)
+endif()
+function(logger_suite target label report)
+  add_custom_target(${target}
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${report_dir}"
+    COMMAND "${CMAKE_CTEST_COMMAND}" -C "$<CONFIG>" -L "^${label}$"
+            --no-tests=error --output-on-failure
+            --output-log "${report_dir}/${platform}-${report}.log"
+            --output-junit "${report_dir}/${platform}-${report}.xml"
+    DEPENDS ${ARGN} USES_TERMINAL VERBATIM)
+endfunction()
+
 if(LOGGER_BUILD_UNIT_TESTS)
 if(MSVC)
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
@@ -70,20 +86,9 @@ endif()
 include(GoogleTest)
 gtest_discover_tests(logger_tests PROPERTIES LABELS "unit" DISCOVERY_MODE PRE_TEST)
 set_property(DIRECTORY APPEND PROPERTY TEST_INCLUDE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/tests/labels.cmake")
-string(TOLOWER "${CMAKE_SYSTEM_NAME}" platform)
-set(report_dir "${CMAKE_CURRENT_SOURCE_DIR}/results")
-function(logger_suite target label)
-  add_custom_target(${target}
-    COMMAND "${CMAKE_COMMAND}" -E make_directory "${report_dir}"
-    COMMAND "${CMAKE_CTEST_COMMAND}" -C "$<CONFIG>" -L "^${label}$"
-            --no-tests=error --output-on-failure
-            --output-log "${report_dir}/${platform}-${label}.log"
-            --output-junit "${report_dir}/${platform}-${label}.xml"
-    DEPENDS logger_tests USES_TERMINAL VERBATIM)
-endfunction()
-logger_suite(run_logger_regression regression)
-logger_suite(run_logger_defects defects)
-logger_suite(run_logger_tests unit)
+logger_suite(run_logger_regression regression regression logger_tests)
+logger_suite(run_logger_defects defects defects logger_tests)
+logger_suite(run_logger_tests unit unit logger_tests)
 endif()
 add_executable(logger_demo "${logger_file}")
 add_executable(logger_smoke tools/smoke.cpp)
@@ -92,13 +97,32 @@ target_link_libraries(logger_smoke PRIVATE Threads::Threads)
 add_test(NAME logger_smoke COMMAND logger_smoke)
 set_tests_properties(logger_smoke PROPERTIES LABELS "smoke")
 
+if(LOGGER_COVERAGE AND LOGGER_BUILD_UNIT_TESTS)
+  find_program(LCOV lcov REQUIRED)
+  find_program(GENHTML genhtml REQUIRED)
+  foreach(target IN ITEMS logger_tests logger_smoke)
+    target_compile_options(${target} PRIVATE --coverage -O0 -g)
+    target_link_options(${target} PRIVATE --coverage)
+  endforeach()
+  set(coverage_dir "${report_dir}/coverage")
+  add_custom_target(run_logger_coverage
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${coverage_dir}"
+    COMMAND "${LCOV}" --zerocounters --directory .
+    COMMAND "${CMAKE_CTEST_COMMAND}" -L "^(unit|smoke)$" --no-tests=error --output-on-failure
+            --output-junit "${coverage_dir}/tests.xml"
+    COMMAND "${LCOV}" --capture --directory . --include "${CMAKE_CURRENT_SOURCE_DIR}/src/*"
+            --output-file "${coverage_dir}/logger.info"
+    COMMAND "${GENHTML}" "${coverage_dir}/logger.info" --output-directory "${coverage_dir}/html"
+    DEPENDS logger_tests logger_smoke USES_TERMINAL VERBATIM)
+endif()
+
 if(LOGGER_BUILD_SANITIZERS AND WIN32)
   add_executable(logger_harness tests/sanitizer_driver.cpp)
   target_link_libraries(logger_harness PRIVATE Threads::Threads)
   target_compile_definitions(logger_harness PRIVATE NOMINMAX _CRT_SECURE_NO_WARNINGS)
   if(MSVC)
-    target_compile_options(logger_harness PRIVATE /fsanitize=address)
-    target_link_options(logger_harness PRIVATE /INCREMENTAL:NO)
+    target_compile_options(logger_harness PRIVATE /fsanitize=address /Zi)
+    target_link_options(logger_harness PRIVATE /DEBUG /INCREMENTAL:NO)
     get_filename_component(compiler_dir "${CMAKE_CXX_COMPILER}" DIRECTORY)
     message(STATUS "MSVC harness: AddressSanitizer for all three scenarios")
   else()
@@ -112,6 +136,7 @@ if(LOGGER_BUILD_SANITIZERS AND WIN32)
         ENVIRONMENT "PATH=${compiler_dir}\\;$ENV{SystemRoot}/System32")
     endif()
   endforeach()
+  logger_suite(run_logger_sanitizers harness harness logger_harness)
 elseif(LOGGER_BUILD_SANITIZERS AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   function(add_logger_sanitizer name sanitizer mode)
     add_executable(${name} tests/sanitizer_driver.cpp)
@@ -130,15 +155,7 @@ elseif(LOGGER_BUILD_SANITIZERS AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     list(APPEND sanitizer_targets logger_tsan)
     set_tests_properties(logger_tsan PROPERTIES ENVIRONMENT "TSAN_OPTIONS=halt_on_error=1")
   endif()
-  string(TOLOWER "${CMAKE_SYSTEM_NAME}" sanitizer_platform)
-  set(sanitizer_report "${CMAKE_CURRENT_SOURCE_DIR}/results/${sanitizer_platform}-sanitizers")
-  add_custom_target(run_logger_sanitizers
-    COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_SOURCE_DIR}/results"
-    COMMAND "${CMAKE_CTEST_COMMAND}" -C "$<CONFIG>" -L "^sanitizer$"
-            --no-tests=error --output-on-failure
-            --output-log "${sanitizer_report}.log"
-            --output-junit "${sanitizer_report}.xml"
-    DEPENDS ${sanitizer_targets} USES_TERMINAL VERBATIM)
+  logger_suite(run_logger_sanitizers sanitizer sanitizers ${sanitizer_targets})
 endif()
 if(LOGGER_BUILD_BENCHMARKS)
   find_package(benchmark CONFIG QUIET)
@@ -154,5 +171,11 @@ if(LOGGER_BUILD_BENCHMARKS)
   endif()
   add_executable(logger_benchmark benchmarks/logger_benchmark.cpp)
   target_link_libraries(logger_benchmark PRIVATE benchmark::benchmark Threads::Threads)
+  add_custom_target(run_logger_benchmark
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_SOURCE_DIR}/results"
+    COMMAND logger_benchmark --benchmark_min_time=0.1s --benchmark_repetitions=7
+            --benchmark_report_aggregates_only=true
+            "--benchmark_out=${CMAKE_CURRENT_SOURCE_DIR}/results/benchmark-${CMAKE_CXX_COMPILER_ID}.json"
+    DEPENDS logger_benchmark USES_TERMINAL VERBATIM)
 endif()
 

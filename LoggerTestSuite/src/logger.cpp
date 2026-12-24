@@ -7,7 +7,6 @@
 #include <utility>
 #include <fstream>
 #include <iostream>
-#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -31,10 +30,6 @@ public:
         : wall_(std::move(wall)), steady_(std::move(steady)) {
         m_file.exceptions(std::ios::failbit | std::ios::badbit);
         m_file.open(filename, std::ios::app);
-        m_levelNames[LOG_LEVEL_DEBUG] = "DEBUG";
-        m_levelNames[LOG_LEVEL_INFO] = "INFO";
-        m_levelNames[LOG_LEVEL_WARN] = "WARN";
-        m_levelNames[LOG_LEVEL_ERROR] = "ERROR";
     }
 
     ~Logger() noexcept {
@@ -66,7 +61,7 @@ public:
         m_recent.try_emplace_back(tick);
 
         if (previous_ && previous_->level == level && previous_->component == component &&
-            previous_->message == message && tick - previous_->start < std::chrono::seconds(1)) {
+            previous_->message == message && tick - previous_->start < window_) {
             ++previous_->repeats;
             previous_->last = now;
             return;
@@ -112,7 +107,7 @@ private:
                    std::string_view message) {
         char prefix[64];
         const int length = std::snprintf(prefix, sizeof prefix, "%s [%s] ",
-                                         getTimestamp(time).c_str(), m_levelNames.at(level).c_str());
+                                         getTimestamp(time).c_str(), levelNames_[level]);
         if (length < 0 || static_cast<std::size_t>(length) >= sizeof prefix)
             throw std::runtime_error("Log prefix formatting failed");
         m_file.write(prefix, length);
@@ -137,7 +132,7 @@ private:
 
     void expire(SteadyClock::time_point tick) {
         m_recent.pop_front_while([tick](SteadyClock::time_point oldest) {
-            return tick - oldest >= std::chrono::seconds(1);
+            return tick - oldest >= window_;
         });
     }
 
@@ -163,7 +158,8 @@ private:
     std::function<WallClock::time_point()> wall_;
     std::function<SteadyClock::time_point()> steady_;
     std::ofstream m_file;
-    std::map<int, std::string> m_levelNames;
+    static constexpr std::chrono::seconds window_{1};
+    static constexpr const char* levelNames_[] = {"DEBUG", "INFO", "WARN", "ERROR"};
     ThreadSafeList<SteadyClock::time_point> m_recent;
     std::optional<std::string> m_lastError;
 };
@@ -178,14 +174,13 @@ static void logDemoEntries(Logger& logger) {
         logger << Logger::Entry{LOG_LEVEL_DEBUG, "MarketData", buf};
     }
 
-    std::snprintf(buf, sizeof buf, "Order %d rejected for client %s: %s",
-                  10001, "ACME", "price out of range");
-    const Logger::Entry firstOrder{LOG_LEVEL_ERROR, "OrderRouter", buf};
-
-    std::snprintf(buf, sizeof buf, "Order %d rejected for client %s: %s",
-                  10002, "GLOBEX", "price out of range");
-    logger << firstOrder
-           << Logger::Entry{LOG_LEVEL_ERROR, "OrderRouter", buf}
+    auto rejection = [&](int order, const char* client) {
+        std::snprintf(buf, sizeof buf, "Order %d rejected for client %s: price out of range",
+                      order, client);
+        return Logger::Entry{LOG_LEVEL_ERROR, "OrderRouter", buf};
+    };
+    logger << rejection(10001, "ACME")
+           << rejection(10002, "GLOBEX")
            << Logger::Entry{LOG_LEVEL_INFO, "Session", "Heartbeat from exchange CBOE"};
 }
 #endif
