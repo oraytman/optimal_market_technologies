@@ -6,7 +6,7 @@ set "linux=0"
 set "windows=0"
 if /i not "%~1"=="--with-wsl" goto native
 echo [Linux] WSL unit, smoke and sanitizer tests
-wsl.exe --exec bash -c "unset BUILD_DIR; bash ./run_logger_tests all && cmake --build build-linux --target logger_smoke && ctest --test-dir build-linux -L smoke --no-tests=error --output-on-failure && bash ./run_logger_tests sanitizers"
+wsl.exe --exec bash -c "unset BUILD_DIR; bash ./run_all_tests && cmake --build build-linux --target logger_smoke && ctest --test-dir build-linux -L smoke --no-tests=error --output-on-failure && bash ./run_logger_tests sanitizers"
 if not "%errorlevel%"=="0" set "linux=1"
 
 :native

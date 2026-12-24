@@ -54,12 +54,33 @@
           "hostOS": [ "Windows" ]
         }
       }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release (MSVC x64)",
+      "generator": "Ninja",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "cl",
+        "LOGGER_BUILD_SANITIZERS": "OFF"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Windows" ]
+        }
+      }
     }
   ],
   "buildPresets": [
     { "name": "wsl-debug", "configurePreset": "wsl-debug" },
     { "name": "wsl-release", "configurePreset": "wsl-release" },
-    { "name": "windows-debug", "configurePreset": "windows-debug" }
+    { "name": "windows-debug", "configurePreset": "windows-debug" },
+    { "name": "windows-release", "configurePreset": "windows-release" }
   ],
   "testPresets": [
     {
